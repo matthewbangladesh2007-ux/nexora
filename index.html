@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3M Command Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="fx fx-grid" aria-hidden="true"></div>
+  <div class="fx fx-scan" id="scanlines" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="panel topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div>
+          <h1 id="brandName">3M Command Terminal</h1>
+          <p id="brandTagline">Live candle intelligence. View only.</p>
+        </div>
+      </div>
+
+      <div class="meta">
+        <span class="chip owner-badge" id="ownerBadge">OWNER: MATTHEW</span>
+        <span class="chip mono" id="feedSource">NORMAL-LIVE-FEED</span>
+        <span class="chip mono" id="utcClock">--:--:-- UTC</span>
+      </div>
+
+      <div class="selector">
+        <div class="pills" id="pairPills" role="group" aria-label="Pairs"></div>
+        <button class="btn btn-auto" id="autoBtn" type="button">AUTO ANALYZE</button>
+      </div>
+
+      <ul class="ai-strip" id="aiStrip" aria-label="AI Council Status"></ul>
+    </header>
+
+    <main>
+      <section class="panel stage" id="chartStage" aria-label="Chart Terminal">
+        <div class="hud">
+          <div class="hud-id">
+            <strong class="mono" id="hudPair">EURUSD</strong>
+            <span class="tag mono" id="hudRound">ROUND #---</span>
+            <span class="status" id="hudStatus" data-status="CONNECTING">CONNECTING</span>
+          </div>
+          <div class="hud-actions">
+            <button class="btn btn-primary" id="analyzeBtn" type="button">ANALYZE EURUSD</button>
+            <button class="btn" id="refreshBtn" type="button">REFRESH</button>
+            <button class="btn" id="exportBtn" type="button">EXPORT PNG</button>
+          </div>
+        </div>
+
+        <div class="verdict-row">
+          <span class="verdict" id="verdictPill" data-verdict="NONE">AWAITING</span>
+          <span class="mono confidence" id="verdictConfidence">--</span>
+          <p id="verdictSummary">Connecting to the market feed.</p>
+        </div>
+
+        <div class="chart-wrap" id="chartWrap">
+          <canvas id="chartCanvas"></canvas>
+          <div class="ohlc mono" id="ohlcReadout" hidden></div>
+          <div class="preview-flag" id="previewFlag" hidden>OFFLINE PREVIEW</div>
+          <div class="halt" id="haltOverlay" hidden>
+            <div class="halt-card">
+              <div class="pause-icon" aria-hidden="true"><i></i><i></i></div>
+              <strong id="haltTitle">HALTED</strong>
+              <span class="mono" id="haltRound">HALTED</span>
+              <small id="haltNote">Waiting for market data.</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="ecg">
+          <canvas id="ecgCanvas"></canvas>
+        </div>
+
+        <div class="progress">
+          <span class="progress-name" id="progressName">IDLE</span>
+          <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <span class="mono" id="progressLabel">0%</span>
+        </div>
+      </section>
+
+      <section class="panel telemetry" id="ringStage" aria-label="Round Telemetry">
+        <h2>Round Telemetry</h2>
+        <div class="ring-wrap">
+          <canvas id="ringCanvas"></canvas>
+        </div>
+        <dl class="ring-stats">
+          <div class="bear">
+            <dt>BEAR</dt>
+            <dd class="mono" id="bearPct">--</dd>
+          </div>
+          <div>
+            <dt>OPEN DELTA</dt>
+            <dd class="mono" id="openDelta">--</dd>
+          </div>
+          <div class="bull">
+            <dt>BULL</dt>
+            <dd class="mono" id="bullPct">--</dd>
+          </div>
+        </dl>
+        <p class="note">View-only 3-minute market analysis. Not financial advice.</p>
+      </section>
+
+      <section class="panel" aria-label="AI Council">
+        <h2>AI Council</h2>
+        <div class="council-grid" id="councilGrid"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="credit" id="footerCredit">OWNER: MATTHEW (Owner / Developer)</div>
+      <p>No trade execution, no OTC markets, no projected candles.</p>
+    </footer>
+  </div>
+
+  <noscript>
+    <p class="noscript">JavaScript is required to run 3M Command Terminal.</p>
+  </noscript>
+
+  <script src="/app.js"></script>
+</body>
+</html>
