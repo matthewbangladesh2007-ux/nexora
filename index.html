@@ -1,0 +1,55 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXORA</title>
+<style>
+:root{color-scheme:dark;--bg:#071418;--panel:#0e2229;--line:#1e3b44;--ink:#e6f2ef;--mute:#86a5a8;--pulse:#5ce1e6;--up:#4ade80;--down:#ff6b6b;--skip:#f2c14e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif}
+main{max-width:560px;margin:auto;padding:12px}header,.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:22px;letter-spacing:4px}h2{font-size:16px;margin:0 0 8px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
+select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;flex:1;min-width:0}
+button{cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--pulse)}button:disabled{opacity:.5}
+#go{width:100%;margin-top:8px;background:var(--pulse);color:var(--bg);font-weight:700}
+.badge{border:1px solid currentColor;border-radius:99px;padding:2px 10px;font-size:12px}
+svg{width:100%;height:80px;display:block}path{fill:none;stroke:var(--line);stroke-width:2}#beat{stroke:var(--pulse);stroke-width:3;stroke-dasharray:180 1000;stroke-dashoffset:180;opacity:0}
+.run #beat{opacity:1;animation:sweep 1.6s linear infinite}@keyframes sweep{to{stroke-dashoffset:-1000}}
+@media(prefers-reduced-motion:reduce){.run #beat{animation:none;stroke-dasharray:none}}
+#verdict{font-size:52px;font-weight:700;line-height:1.1}.UP{color:var(--up)}.DOWN{color:var(--down)}.SKIP{color:var(--skip)}
+.kv{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:5px 0;overflow-wrap:anywhere}.kv>:first-child{color:var(--mute)}.kv>:last-child{text-align:right}
+small{color:var(--mute)}
+</style></head><body><main>
+<header><h1>NEXORA</h1><span id="badge" class="badge">সংযোগ হচ্ছে</span></header>
+<section><div class="row"><select id="pair" aria-label="Pair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>AUD/USD</option></select>
+<select id="hz" aria-label="Horizon"><option value="2">2m</option><option value="5" selected>5m</option><option value="10">10m</option><option value="20">20m</option></select></div>
+<button id="go">ANALYZE করুন</button>
+<div id="ecg"><svg viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden="true"><path id="base"/><path id="beat" pathLength="1000"/></svg></div>
+<div id="step" role="status"><small>Pair ও সময় বেছে নিন</small></div></section>
+<section id="result" hidden></section>
+<section><h2>Connections</h2><div id="reg"></div></section>
+<section><h2>Audit log</h2><div id="logs"></div></section>
+<p><small>শিক্ষামূলক বিশ্লেষণ, আর্থিক পরামর্শ নয়। AI ভোট লাভের নিশ্চয়তা দেয় না।</small></p>
+</main><script>
+const $=id=>document.getElementById(id);
+const d="M0 40H70L85 30L100 40H125L137 58L150 8L165 72L178 40H230L245 28L262 40H310L320 55L332 18L345 40H400";
+$('base').setAttribute('d',d);$('beat').setAttribute('d',d);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const kv=(a,b)=>`<div class="kv"><span>${esc(a)}</span><span>${esc(b)}</span></div>`;
+async function api(u,body){const r=await fetch(u,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});const j=await r.json();if(!r.ok)throw Error(j.detail||r.status);return j}
+async function refresh(){try{const s=await api('/api/status');
+const tg=s.telegram==='connected';const b=$('badge');b.textContent=s.paused?'PAUSED':tg?'Telegram LIVE':'Telegram offline';b.className='badge '+(s.paused?'SKIP':tg?'UP':'DOWN');
+$('reg').innerHTML=s.ai.map(a=>kv(a.name,!a.configured?'⬜ key নেই':a.last_vote?(a.last_vote.ok?`${a.last_vote.direction} ${a.last_vote.confidence}%`:a.last_vote.reason):'✅ প্রস্তুত')).join('')+kv('Forex feed',s.forex)+kv('Telegram',s.telegram);
+$('logs').innerHTML=`<small>WIN ${s.stats.win}, LOSS ${s.stats.loss}, SKIP ${s.stats.skip}</small>`+(s.logs.map(l=>kv(`#${l.id} ${l.pair} ${l.horizon}m ${l.ts.slice(5,16).replace('T',' ')}${l.source==='SIMULATED'?' (SIM)':''}`,`${l.direction} / ${l.outcome||'বাকি'}`)).join('')||'<p>এখনও কোনো signal নেই। ANALYZE চাপুন।</p>')}
+catch(e){$('badge').textContent='Server offline';$('badge').className='badge DOWN'}}
+$('go').onclick=async()=>{const steps=['বাজারের candle আনা হচ্ছে','ATR ও spike যাচাই চলছে','AI মডেলদের ভোট নেওয়া হচ্ছে','Consensus হিসাব হচ্ছে'];let i=0;
+const show=()=>$('step').textContent=steps[Math.min(i++,3)]+'…';show();const t=setInterval(show,1200);
+$('go').disabled=true;$('ecg').className='run';$('result').hidden=true;
+try{const r=await api('/api/analyze',{pair:$('pair').value,horizon:+$('hz').value});
+const names={UP:'উপরে',DOWN:'নিচে',SKIP:'বাদ দিন'};const el=$('result');
+el.innerHTML=`<div id="verdict" class="${r.direction}">${r.direction}</div><b>রায়: ${names[r.direction]}</b><p>${esc(r.action)}</p>`
++kv('Consensus',r.consensus+'%')+kv('Confidence',r.confidence+'%')+kv('প্রস্তাবিত সময়',r.suggested_time)+kv('Entry zone',r.entry_zone)+kv('News/Spike',r.news_risk)+kv('Data',r.source)
++'<h2 style="margin-top:12px">AI ভোট</h2>'+(r.votes.map(v=>`<div class="kv"><span>${esc(v.model)}<br><small>${esc(v.reason)}</small></span><b class="${v.direction}">${v.ok?v.direction+' '+v.confidence+'%':'FAILED'}</b></div>`).join('')||'<small>কোনো ভোট নেই (key নেই, spike বা পুরনো ডেটা)</small>')
++'<div class="row" style="margin-top:12px">'+['WIN','LOSS','SKIP'].map(o=>`<button data-o="${o}">${o}</button>`).join('')+'</div>';
+el.querySelectorAll('[data-o]').forEach(btn=>btn.onclick=async()=>{try{await api('/api/outcome',{id:r.id,outcome:btn.dataset.o});$('step').textContent=`#${r.id}: ${btn.dataset.o} সেভ হয়েছে`;refresh()}catch(e){$('step').textContent=e.message}});
+el.hidden=false;$('step').textContent='বিশ্লেষণ শেষ'+(r.telegram_sent?', Telegram-এ পাঠানো হয়েছে':', Telegram-এ যায়নি')}
+catch(e){$('step').textContent='ব্যর্থ: '+e.message}
+clearInterval(t);$('go').disabled=false;$('ecg').className='';refresh()};
+refresh();setInterval(refresh,8000);
+</script></body></html>
