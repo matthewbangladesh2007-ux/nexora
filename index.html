@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora 3M</title><link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><b class="mark">N3</b><div><h1>Nexora 3M</h1><small>DEV: MATTHEW</small></div></div>
+  <time id="clock"></time>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false">⋮</button>
+  <nav id="menu" hidden>
+    <button data-act="lobby">Markets Lobby</button><button data-act="ai">AI Connections</button>
+    <button data-act="refresh">Force Refresh Feed</button><button data-act="test">Test AI Connections</button>
+    <button data-act="compact">Toggle Compact Mode</button>
+  </nav>
+</header>
+<main>
+  <section id="lobby">
+    <div class="tabs"><button data-cat="FOREX">FOREX</button><button data-cat="CRYPTO">CRYPTO</button></div>
+    <input id="search" type="search" placeholder="Search pairs" aria-label="Search pairs">
+    <form id="custom"><input id="symbol" placeholder="Custom symbol" aria-label="Custom symbol" maxlength="15"><button>LOAD MARKET</button></form>
+    <p id="msg" role="alert"></p>
+    <div id="cards" class="grid"></div>
+  </section>
+
+  <section id="workspace" hidden>
+    <button data-act="lobby">← BACK TO PAIRS</button>
+    <div class="cols">
+      <article class="panel">
+        <div class="row"><h2 id="pair"></h2><span id="cat" class="badge"></span><span id="round" class="badge"></span><span id="live" class="badge"></span><strong id="price"></strong></div>
+        <div class="row"><button id="analyze" class="primary"></button><button id="auto" aria-pressed="false">AUTO SCAN: OFF</button><button id="refresh">REFRESH</button></div>
+        <p id="ohlc"></p>
+        <div class="chartbox"><canvas id="chart" aria-label="3 minute candlestick chart"></canvas><span id="off" class="badge" hidden>OFF DAY</span></div>
+        <div class="bar"><i id="progress"></i></div>
+        <p id="source"></p>
+      </article>
+      <article class="panel side">
+        <canvas id="ring" aria-label="Round countdown ring"></canvas>
+        <dl><div><dt>LOSS / BEAR %</dt><dd id="bear" class="down"></dd></div><div><dt>ROUND DELTA</dt><dd id="delta"></dd></div><div><dt>PROFIT / BULL %</dt><dd id="bull" class="up"></dd></div></dl>
+      </article>
+    </div>
+    <article id="result" class="panel" hidden>
+      <div class="row"><h2 id="verdict"></h2><strong id="conf"></strong><button id="hide">HIDE RESULT</button></div>
+      <p id="summary"></p><dl id="metrics"></dl><div id="council" class="grid"></div>
+    </article>
+  </section>
+
+  <section id="aiview" hidden>
+    <button data-act="lobby">← BACK TO PAIRS</button>
+    <div class="row"><h2>AI Connections</h2><button id="recheck" class="primary">RE-CHECK CONNECTIONS</button></div>
+    <div id="providers" class="grid"></div>
+  </section>
+</main>
+<footer>OWNER: MATTHEW — NEXORA 3M</footer>
+<script src="/app.js"></script>
+</body>
+</html>
