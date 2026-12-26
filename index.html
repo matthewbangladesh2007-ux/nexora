@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexora 3M</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div><h1>Nexora 3M</h1><small>DEV: MATTHEW</small></div>
+  <time id="clock" class="num"></time>
+  <button id="dots" aria-label="Menu">⋮</button>
+  <nav id="menu" hidden>
+    <button data-go="forex">Forex Page</button><button data-go="crypto">Crypto Page</button>
+    <button data-go="ai">AI Connections</button><button id="force">Force Refresh Feed</button>
+    <button id="testMenu">Test AI Connections</button>
+  </nav>
+</header>
+<main>
+  <section id="lobby">
+    <div class="tabs"><button class="fx" data-go="forex">FOREX PAGE</button><button class="cx" data-go="crypto">CRYPTO PAGE</button></div>
+    <p id="hint">Choose a market page to begin.</p>
+    <div id="markets"></div>
+  </section>
+  <section id="work" hidden>
+    <div class="bar">
+      <button id="back">← BACK TO MARKETS</button><h2 id="title"></h2><span id="cat" class="pill"></span>
+      <span id="round" class="pill num"></span><span id="feed" class="pill"></span><strong id="price" class="num"></strong>
+    </div>
+    <p id="msg" role="status"></p>
+    <div id="chartBox">
+      <canvas id="chart"></canvas><span id="off" class="pill" hidden>OFF DAY</span>
+      <div id="scan" hidden><i class="h"></i><i class="v"></i><p>SCANNING MARKET STRUCTURE... <b id="pct" class="num"></b></p></div>
+    </div>
+    <div id="actions" class="row"><button id="analyze" class="go"></button><button id="refresh">REFRESH</button></div>
+    <div id="focus" hidden>
+      <article id="verdict">
+        <strong id="signal"></strong><p id="conf" class="num"></p><p id="summary"></p>
+        <p id="levels" class="num"></p>
+        <div class="row"><button id="view">VIEW LIVE CHART</button><button id="again" class="go">SCAN AGAIN</button></div>
+      </article>
+      <canvas id="ring"></canvas>
+      <div class="stats num"><span class="sell">LOSS / BEAR <b id="bear"></b></span><span>ROUND DELTA <b id="delta"></b></span><span class="buy">PROFIT / BULL <b id="bull"></b></span></div>
+      <h3>5-Module AI Council</h3><div id="council" class="cards"></div>
+    </div>
+  </section>
+  <section id="ai" hidden><h2>AI Connections</h2><button id="check" class="go">RE-CHECK CONNECTIONS</button><div id="providers" class="cards"></div></section>
+</main>
+<footer>OWNER: MATTHEW — NEXORA 3M</footer>
+<script src="/app.js"></script>
+</body>
+</html>
