@@ -1,2 +1,0 @@
-# Nexora 3M needs Python 3.9+ only (standard library). No pip packages required.
-# Run: python server.py
