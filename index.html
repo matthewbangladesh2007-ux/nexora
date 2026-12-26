@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nexora 3M</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header>
+        <div class="brand"><b>Nexora 3M</b><span class="badge">DEV: MATTHEW</span></div>
+        <svg class="ecg" viewBox="0 0 120 30" aria-hidden="true"><path pathLength="100" d="M0 15H35l6-9 8 20 8-24 7 13H120"/></svg>
+        <div class="clock"><i id="tick"></i><span id="clock">--:--:--</span> BST</div>
+        <button id="menuBtn" aria-label="Menu">&#8942;</button>
+        <div id="menu" hidden>
+            <button data-view="viewDashboard">Signal history</button>
+            <button data-view="viewConnections">AI connections</button>
+            <button id="clearBtn">Clear settled history</button>
+        </div>
+    </header>
+    <nav>
+        <button data-view="viewForex">Forex &amp; Metals</button>
+        <button data-view="viewCrypto">Crypto</button>
+        <button data-view="viewPair">Pair</button>
+        <button data-view="viewDashboard">Signals</button>
+        <button data-view="viewConnections">AI</button>
+    </nav>
+    <main>
+        <section id="viewForex" class="view grid"></section>
+        <section id="viewCrypto" class="view grid" hidden></section>
+        <section id="viewPair" class="view" hidden>
+            <div class="row"><h2 id="pairName"></h2><strong id="price" class="num">--</strong></div>
+            <div id="tfs" class="row"></div>
+            <p class="row"><span id="countdown" class="num"></span><span id="gate"></span><span id="feed"></span></p>
+            <svg id="chart" viewBox="0 0 320 140" preserveAspectRatio="none" role="img" aria-label="Candle chart"></svg>
+            <button id="analyze" class="primary">ANALYZE</button>
+            <div id="scan" hidden><i class="x"></i><i class="y"></i><span id="scanPct" class="num">0%</span></div>
+            <div id="stage" hidden>
+                <div id="verdict"></div>
+                <svg id="rings" viewBox="0 0 120 120">
+                    <circle class="track" cx="60" cy="60" r="52"/><circle id="plRing" cx="60" cy="60" r="52" pathLength="100"/>
+                    <circle class="track" cx="60" cy="60" r="40"/><circle id="timeRing" cx="60" cy="60" r="40" pathLength="100"/>
+                    <text id="ringTime" x="60" y="60"></text><text id="ringPl" x="60" y="76"></text>
+                </svg>
+                <div id="council"></div>
+                <button id="again" class="primary">Scan Again</button>
+            </div>
+        </section>
+        <section id="viewDashboard" class="view" hidden><h2>Signals</h2><p id="stats" class="num"></p><div id="history"></div></section>
+        <section id="viewConnections" class="view" hidden><h2>AI connections</h2><div id="connections"></div></section>
+    </main>
+    <div id="overlay" hidden></div>
+    <footer>OWNER: MATTHEW &mdash; NEXORA MULTI-TF</footer>
+    <script src="/app.js"></script>
+</body>
+</html>
