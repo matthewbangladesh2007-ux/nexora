@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="MATTHEW">
+<title>Nexora 3M — Real-Market 3m Technical Analysis</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="cyber-grid" aria-hidden="true"></div>
+
+<header class="top-header" id="topHeader">
+<div class="header-top-row">
+<div class="brand-group">
+<span class="brand-name">Nexora 3M</span>
+<span class="dev-badge">DEV: MATTHEW</span>
+</div>
+<div class="header-right-controls">
+<span class="dev-badge" id="headerActiveTrades">ACTIVE: 0</span>
+<div class="clock-heartbeat">
+<svg class="ecg-svg" viewBox="0 0 88 22" width="88" height="22" aria-hidden="true">
+<path class="ecg-path" d="M0 11 L16 11 L22 11 L26 4 L31 19 L36 2 L41 17 L46 11 L62 11 L68 7 L74 11 L88 11"/>
+</svg>
+<span class="pulse-dot" id="headerPulseDot"></span>
+<span class="clock-value tabular" id="dhakaClock">--</span>
+</div>
+<div class="menu-wrap">
+<button type="button" class="icon-btn" id="menuToggleBtn" aria-expanded="false" aria-controls="threeDotMenu" aria-label="Menu">&#8942;</button>
+<div class="three-dot-menu" id="threeDotMenu" role="menu">
+<button type="button" role="menuitem" data-view="viewForex">1. Forex &amp; Metals Page</button>
+<button type="button" role="menuitem" data-view="viewCrypto">2. Crypto Page</button>
+<button type="button" role="menuitem" data-view="viewDashboard">3. Signal Dashboard</button>
+<button type="button" role="menuitem" data-view="viewConnections">4. AI Connections</button>
+<hr class="menu-divider">
+<button type="button" role="menuitem" id="menuRefreshBtn">5. Refresh Active Feed</button>
+<button type="button" role="menuitem" id="menuTestAiBtn">6. Test AI Council</button>
+</div>
+</div>
+</div>
+</div>
+<nav class="primary-nav" aria-label="Primary Views">
+<button type="button" class="nav-btn is-active" data-view="viewForex">Forex &amp; Metals</button>
+<button type="button" class="nav-btn" data-view="viewCrypto">Crypto</button>
+<button type="button" class="nav-btn" data-view="viewDashboard">Signal Dashboard</button>
+<button type="button" class="nav-btn" data-view="viewConnections">AI Connections</button>
+</nav>
+</header>
+
+<div class="countdown-strip" id="countdownStrip">
+<div class="countdown-line-1 tabular" id="runningCandleCountdown">3M UTC SYNC · RUNNING 3M CANDLE TIME LEFT: --:--</div>
+<div>
+<button type="button" class="btn btn-ghost" data-tf="1" style="padding:5px 10px;margin:4px 2px;">1M</button>
+<button type="button" class="btn btn-ghost" data-tf="2" style="padding:5px 10px;margin:4px 2px;">2M</button>
+<button type="button" class="btn btn-cyan" data-tf="3" style="padding:5px 10px;margin:4px 2px;">3M</button>
+<button type="button" class="btn btn-ghost" data-tf="5" style="padding:5px 10px;margin:4px 2px;">5M</button>
+<button type="button" class="btn btn-ghost" data-tf="10" style="padding:5px 10px;margin:4px 2px;">10M</button>
+</div>
+<div class="countdown-line-2 tabular">
+<span id="globalGateBadge" class="gate-locked">10S GATE: LOCKED</span>
+<span>·</span>
+<span id="globalRoundPill">ROUND #N</span>
+</div>
+</div>
+
+<div class="global-position-bar is-hidden" id="globalPositionBar">
+<div class="gp-left">
+<svg class="mini-ring-svg" viewBox="0 0 56 56" width="52" height="52" aria-hidden="true">
+<circle cx="28" cy="28" r="23" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="5"/>
+<circle id="miniRingProfit" cx="28" cy="28" r="23" fill="none" stroke="#00ff9d" stroke-width="5"/>
+<circle id="miniRingLoss" cx="28" cy="28" r="23" fill="none" stroke="#ff2e63" stroke-width="5"/>
+<circle cx="28" cy="28" r="15" fill="none" stroke="rgba(0,212,255,0.2)" stroke-width="3"/>
+<circle id="miniRingTimer" cx="28" cy="28" r="15" fill="none" stroke="#00d4ff" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="gp-meta">
+<div class="gp-title-row">
+<strong class="tabular" id="gpPair">BTCUSDT</strong>
+<span>·</span>
+<span class="gp-dir tabular" id="gpDirection">BUY</span>
+</div>
+<div class="gp-sub tabular" id="gpSub">GLOBAL POSITION · ROUND #N+1</div>
+</div>
+</div>
+<div class="gp-right">
+<span class="gp-status tabular" id="gpStatus">TRACKING</span>
+<span class="gp-timer tabular" id="gpTimer">--:--</span>
+<button type="button" class="btn btn-cyan" id="gpViewRingBtn" style="padding:5px 9px;font-size:0.7rem;">VIEW RING</button>
+</div>
+</div>
+
+<main class="app-main">
+<section id="viewForex" class="view-section is-active" aria-label="Forex and Metals Markets">
+<div class="view-header">
+<h1 class="view-title violet">Forex &amp; Metals</h1>
+<span class="market-status-pill status-live" id="homeForexActive">ACTIVE: 0</span>
+<span class="market-status-pill" id="forexSessionBadge">FX 3M</span>
+</div>
+<button type="button" class="btn btn-violet btn-full" id="autoFindForexBtn">Auto Find Best Forex Market</button>
+<div class="pair-grid" id="forexPairGrid"></div>
+</section>
+
+<section id="viewCrypto" class="view-section" aria-label="Crypto Markets">
+<div class="view-header">
+<h1 class="view-title cyan">Crypto Spot Markets</h1>
+<span class="market-status-pill status-live" id="homeCryptoActive">ACTIVE: 0</span>
+<span class="market-status-pill status-live">BINANCE LIVE</span>
+</div>
+<button type="button" class="btn btn-cyan btn-full" id="autoFindCryptoBtn">Auto Find Best Crypto Market</button>
+<div class="pair-grid" id="cryptoPairGrid"></div>
+</section>
+
+<section id="viewPair" class="view-section" aria-label="Pair Workspace">
+<div class="workspace-topbar">
+<button type="button" class="btn btn-ghost" id="backToMarketsBtn">&lt;- Markets</button>
+<div class="workspace-identity">
+<div class="workspace-symbol tabular" id="wsSymbol">BTCUSDT</div>
+<div class="workspace-sub tabular">
+<span id="wsCategory">CRYPTO</span>
+<span>·</span>
+<span class="feed-live" id="wsFeedBadge">LIVE WS</span>
+</div>
+</div>
+<button type="button" class="btn btn-cyan" id="analyzeBtn">ANALYZE</button>
+</div>
+
+<div class="price-compare-grid">
+<div class="price-card"><span class="price-label">OPEN</span><span class="price-val tabular" id="wsOpenPrice">--</span></div>
+<div class="price-card"><span class="price-label">CURRENT</span><span class="price-val bull tabular" id="wsCurrentPrice">--</span></div>
+<div class="price-card"><span class="price-label">DELTA</span><span class="price-val bull tabular" id="wsDeltaPrice">--</span></div>
+<div class="price-card"><span class="price-label">10S GATE</span><span class="price-val cyan tabular" id="wsGateStatus">LOCKED</span></div>
+</div>
+
+<div class="chart-stage" id="chartStage">
+<div class="canvas-wrapper">
+<div class="chart-watermark tabular" id="wsChartTitle">BTCUSDT · 3M</div>
+<canvas id="candleCanvas" width="760" height="580"></canvas>
+<div class="laser-scanner" id="laserScanner" aria-hidden="true">
+<div class="laser-h"></div>
+<div class="laser-v"></div>
+<div class="laser-hud-box tabular" id="laserHudBox">
+<div class="laser-hud-text" id="laserHudText">SCANNING 0%</div>
+<div class="laser-hud-bar"><span id="laserHudFill"></span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="focus-signal-stage is-hidden" id="focusSignalStage">
+<div class="signal-verdict-card" id="signalVerdictCard">
+<div class="verdict-top">
+<span class="verdict-badge verdict-hold" id="verdictBadge">HOLD</span>
+<div class="verdict-conf-wrap">
+<span class="conf-label">CONFIDENCE</span>
+<span class="conf-value tabular" id="verdictConfidence">--</span>
+</div>
+</div>
+<div class="verdict-grid">
+<div class="v-item"><span id="vOpenLabel">OPEN</span><strong class="tabular" id="vOpenPrice">--</strong></div>
+<div class="v-item"><span id="vCloseLabel">NOW</span><strong class="bull tabular" id="vCurrentPrice">--</strong></div>
+<div class="v-item"><span>SUPPORT</span><strong class="tabular" id="vSupport">--</strong></div>
+<div class="v-item"><span>RESISTANCE</span><strong class="tabular" id="vResistance">--</strong></div>
+</div>
+<div class="verdict-note tabular" id="verdictScheduleNote">ARMED FOR NEXT CANDLE</div>
+<div class="verdict-actions">
+<button type="button" class="btn btn-ghost" id="viewChartBtn">View Chart</button>
+<button type="button" class="btn btn-cyan" id="scanAgainBtn">Scan Again</button>
+</div>
+</div>
+
+<div class="dual-ring-panel">
+<div class="ring-container">
+<svg class="dual-ring-svg" viewBox="0 0 320 320" width="320" height="320" aria-label="Dual Ring Timer and Profit Loss">
+<circle cx="160" cy="160" r="142" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="14"/>
+<circle id="ringProfitArc" cx="160" cy="160" r="142" fill="none" stroke="#00ff9d" stroke-width="14"/>
+<circle id="ringLossArc" cx="160" cy="160" r="142" fill="none" stroke="#ff2e63" stroke-width="14"/>
+<circle cx="160" cy="160" r="110" fill="none" stroke="rgba(0,212,255,0.14)" stroke-width="9"/>
+<circle id="ringCountdownArc" cx="160" cy="160" r="110" fill="none" stroke="#00d4ff" stroke-width="9" stroke-linecap="round"/>
+<circle id="ringHeadDot" cx="160" cy="50" r="8" fill="#ffffff"/>
+</svg>
+<div class="ring-center-overlay" id="ringCenterOverlay">
+<div class="ring-round tabular" id="ringRoundLabel">ROUND #N+1</div>
+<div class="ring-timer tabular" id="ringTimerLabel">--:--</div>
+<div class="ring-split tabular" id="ringSplitLabel"><span class="bull">50%</span> / <span class="bear">50%</span></div>
+<div class="ring-phase tabular" id="ringPhaseLabel">ARMED</div>
+</div>
+<div class="outcome-overlay is-hidden" id="outcomeLossOverlay" aria-hidden="true">
+<div class="broken-heart">&#128148;</div>
+<div class="outcome-text loss-text">LOSS</div>
+</div>
+<div class="outcome-overlay is-hidden" id="outcomeProfitOverlay" aria-hidden="true">
+<svg class="bkash-check-svg" viewBox="0 0 120 120" width="112" height="112">
+<circle class="bkash-circle" cx="60" cy="60" r="48" fill="#00ff9d"/>
+<path class="bkash-check" d="M36 63 L53 80 L86 43" fill="none" stroke="#030712" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div class="outcome-text profit-text">PROFIT</div>
+</div>
+</div>
+</div>
+
+<div class="council-wrap">
+<div class="council-title">AI Council</div>
+<div class="council-grid" id="councilStripGrid"></div>
+</div>
+</div>
+</section>
+
+<section id="viewDashboard" class="view-section" aria-label="Signal Dashboard">
+<div class="view-header">
+<h1 class="view-title">Signal Dashboard</h1>
+<button type="button" class="btn btn-danger-outline" id="clearHistoryBtn">Reset Today&rsquo;s Stats</button>
+</div>
+<div class="kpi-grid">
+<div class="kpi-card"><span class="kpi-label">TODAY&rsquo;S SIGNALS</span><span class="kpi-value cyan tabular" id="kpiTotalSignals">0</span></div>
+<div class="kpi-card"><span class="kpi-label">PROFIT / WINS</span><span class="kpi-value bull tabular" id="kpiWins">0</span></div>
+<div class="kpi-card"><span class="kpi-label">LOSSES</span><span class="kpi-value bear tabular" id="kpiLosses">0</span></div>
+<div class="kpi-card"><span class="kpi-label">WIN RATE</span><span class="kpi-value tabular" id="kpiWinRate">0.0%</span></div>
+</div>
+<div class="table-card">
+<table class="data-table">
+<thead>
+<tr><th>Time</th><th>Pair</th><th>Signal</th><th>Conf</th><th>Open</th><th>Close</th><th>Result</th><th>Ring</th></tr>
+</thead>
+<tbody id="signalHistoryBody">
+<tr><td colspan="8" class="empty-cell">No signals recorded yet today.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="viewConnections" class="view-section" aria-label="AI Connections">
+<div class="view-header">
+<h1 class="view-title">AI Connections</h1>
+<button type="button" class="btn btn-teal" id="retestCouncilBtn">Test Connections</button>
+</div>
+<div class="connections-grid" id="connectionsGrid"></div>
+</section>
+</main>
+
+<footer class="app-footer"><span>OWNER: MATTHEW — NEXORA 3M</span></footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
