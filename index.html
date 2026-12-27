@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nexora</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <button id="back" hidden aria-label="Back" onclick="history.back()"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="me" aria-label="Profile" onclick="profile()"><span>N</span></button>
+  <h1>Nexora<small>AI Forex Analyzer</small></h1>
+  <div id="status"><svg viewBox="0 0 100 30"><path d="M0 15H30L37 4L46 27L54 9L60 15H100"/></svg><span>Offline</span></div>
+  <button id="gear" aria-label="Settings" onclick="settings()"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 4v6M8 14v6"/></svg></button>
+</header>
+<div id="clock"><b id="time"></b><span class="mut" id="date"></span></div>
+<p class="mut" id="mode" style="margin-bottom:10px"></p>
+
+<section class="page" id="home">
+  <div class="card" id="intro"><h2>AI Forex Analyzer</h2><p class="mut">12 markets on 1-minute candles. Signals come from a moving average crossover. Analysis only, never places trades.</p><div class="tags"><span>12 markets</span><span>M1 signals</span><span>Risk 1:3</span></div></div>
+  <div class="card" id="core"><div id="hb"><svg viewBox="0 0 200 34" preserveAspectRatio="none"><path d="M0 17H55L63 6L75 30L86 10L93 17H125L132 11L140 23L146 17H200"/></svg><b>Offline</b></div><canvas id="net" aria-label="AI network around the Nexora core. Tap an AI for details."></canvas><p class="mut" id="count" style="text-align:center"></p></div>
+  <div class="card"><h2>All markets, last 24 hours</h2><div id="total"></div></div><div class="card" id="board"></div>
+  <div class="card" id="rank"></div>
+  <div class="card" id="hero"></div>
+  <div id="ticker"><div id="run"></div></div>
+  <div class="card" id="scanner"></div><div class="card" id="strength"></div><div class="card" id="sessions"></div><div class="card"><h2>World market centres</h2><div class="grid5" id="world"></div></div>
+</section>
+<section class="page" id="markets"><input id="search" placeholder="Search pair, e.g. GBPUSD"><div class="cats" id="cats"></div><div class="chips" data-for="markets"></div><div id="list"></div></section>
+<section class="page" id="chart-page">
+  <h2 id="pname"></h2><div id="quote"><b id="bid">--</b><span id="chg"></span></div><div id="tfs"></div>
+  <div class="card" id="livebox"></div>
+  <p class="mut">Pinch to zoom, drag to move, hold for crosshair, double tap for latest.</p>
+  <div class="card" style="padding:0;overflow:hidden"><div id="count-box"><span class="mut">Candle closes in</span><span id="left"></span></div><div id="prog"></div></div>
+  <div class="card" id="wrap"><button id="full" onclick="full()">Full screen</button><div class="ctl" id="inds" hidden></div><canvas id="chart"></canvas><canvas id="rsi" aria-label="RSI 14"></canvas><p class="mut">Drag the price numbers up or down to resize candles.</p></div>
+  <div class="card" id="aiwrap"><div class="aihead"><h2>Auto analyst chart</h2><button id="aifull">Full screen</button></div><p class="mut" id="aimode"></p><div id="aitags"></div><canvas id="aic" aria-label="Chart with automatically chosen indicators"></canvas><div id="aiwhy"></div></div>
+  <div class="ctl" id="rr"></div>
+  <div class="card" id="calc"></div><div class="card" id="acc"></div><div id="pstats"></div><div class="card" id="signal"></div>
+  <div class="card"><h2>Last 24 hours</h2><div id="plist"></div></div>
+</section>
+<section class="page" id="history"><div class="card"><h2>All signals, last 24 hours</h2><div class="chips" data-for="history"></div><div id="hlist"></div></div></section>
+<section class="page" id="insights"></section>
+<section class="page" id="chat"><div class="card chatbox"><h2>Nexora AI chat</h2><p class="mut" id="chatnote"></p><button id="pickbtn" aria-expanded="false"></button><div id="picker" hidden></div><div id="msgs" aria-live="polite"></div><div class="quick" id="quick"></div><div class="send"><select id="cpair" aria-label="Pair"></select><input id="ask" maxlength="500" placeholder="Ask about trading "><button class="on" id="go">Send</button></div></div></section>
+<div id="toast" role="status" hidden></div>
+<nav id="nav"></nav>
+<dialog id="sheet"><div id="info"></div><button class="on" style="width:100%;margin-top:14px" onclick="this.parentNode.close()">Close</button></dialog>
+<div id="edge"></div>
+<script src="app.js"></script>
+</body>
+</html>
