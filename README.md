@@ -1,0 +1,24 @@
+# Nexora
+1. Upload all files to the root of your GitHub repo (the files inside the zip, not the zip).
+2. Render start command: `python server.py`
+3. Add keys under Render > Environment.
+
+## Key names
+| AI | Name to use | Also accepted |
+|---|---|---|
+| Gemini, Gemma | GEMINI_API_KEY | GOOGLE_API_KEY, GEMMA_API_KEY |
+| GPT-OSS, Qwen, Llama | GROQ_API_KEY | GROQ_KEY |
+| DeepSeek | DEEPSEEK_API_KEY | OpenRouter or NVIDIA key |
+| Mistral | MISTRAL_API_KEY | OpenRouter or NVIDIA key |
+| Nemotron | NVIDIA_API_KEY | NIM_API_KEY, OpenRouter key |
+| Command | COHERE_API_KEY | CO_API_KEY, COMMAND_API_KEY |
+| GLM | OPENROUTER_API_KEY | NVIDIA key, or Cloudflare |
+| Cloudflare (GLM, Llama) | CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID | CF_API_TOKEN, CF_ACCOUNT_ID |
+| Market data backup | TWELVEDATA_API_KEY | any name containing TWELVE |
+
+A second key for one provider can use any similar name, for example GEMINI_API_KEY_2. It is tried if the first fails.
+Keys starting with sk-or-, gsk_, nvapi-, AIza or AQ. are recognised from the value, whatever provider the name says.
+
+Why an AI is offline: tap it in the app, or open /status.
+Choose a model yourself: MODEL_GEMINI, MODEL_GPT_OSS and so on.
+Live prices: forex and gold from Deriv, Bitcoin from Binance. Free Render sleeps: ping /health every 10 minutes.
