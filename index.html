@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Nexora FX — Multi-AI Quant Terminal</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- TOP HEADER -->
+  <header class="top-header">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <div>
+          <div class="brand-title">Nexora <span>FX</span></div>
+          <div class="brand-sub">QUANT INTELLIGENCE TERMINAL</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="status-pill is-online" id="serverStatusPill">
+          <span class="dot"></span>
+          <span id="serverStatusText">Online</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT VIEWS -->
+  <main class="main-content">
+    
+    <!-- 1. OVERVIEW (HOME — STRICTLY NO TF, ROUND, OR COUNTDOWN) -->
+    <section id="viewOverview" class="view is-active">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="eyebrow">MARKET SYNTHESIS</span>
+          <span class="pill-gold" id="sessionPill">LONDON OPEN</span>
+        </div>
+        <h1 class="hero-headline" id="heroSynthesis">Major USD pairs show steady momentum ahead of key US macro releases.</h1>
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <span class="kpi-label">PAIRS</span>
+            <strong class="kpi-val tabular" id="kpiTotalPairs">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">≥80% SETUPS</span>
+            <strong class="kpi-val tabular accent" id="kpiActiveSetups">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">TELEGRAM</span>
+            <strong class="kpi-val" id="kpiTelegramStatus">Ready</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>High-Confidence Setups</h2>
+        <button type="button" class="text-btn" data-nav="viewMarkets">All Pairs →</button>
+      </div>
+      <div id="homeSetupsList" class="setups-stack"></div>
+
+      <div class="section-head">
+        <h2>Quick Search &amp; Markets</h2>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="homeSearchInput" class="search-input" placeholder="Search EURUSD, XAUUSD, Gold, JPY...">
+      </div>
+      <div id="homePairGrid" class="pair-grid"></div>
+
+      <div class="news-ticker" id="homeNewsTicker" data-nav="viewNews">
+        <span class="ticker-badge">NEWS</span>
+        <span class="ticker-text" id="tickerText">Loading latest Forex Factory highlights...</span>
+      </div>
+    </section>
+
+    <!-- 2. MARKETS (ALL 40+ FOREX & METALS) -->
+    <section id="viewMarkets" class="view">
+      <div class="section-head">
+        <h2>Forex &amp; Metals</h2>
+        <span class="pill-muted tabular" id="marketsCountPill">0 Pairs</span>
+      </div>
+      <div class="search-wrap">
+        <input type="search" id="marketsSearchInput" class="search-input" placeholder="Search symbol or currency name...">
+      </div>
+      <div class="filter-pills" id="marketFilters">
+        <button type="button" class="filter-btn is-active" data-cat="ALL">All</button>
+        <button type="button" class="filter-btn" data-cat="METALS">Metals</button>
+        <button type="button" class="filter-btn" data-cat="MAJORS">Majors</button>
+        <button type="button" class="filter-btn" data-cat="CROSSES">Crosses</button>
+        <button type="button" class="filter-btn" data-cat="EXOTICS">Exotics</button>
+      </div>
+      <div id="marketsPairGrid" class="pair-grid"></div>
+    </section>
+
+    <!-- 3. PAIR WORKSPACE (ONLY PLACE WITH TF, ROUND, COUNTDOWN & PAN/ZOOM CHART) -->
+    <section id="viewPair" class="view">
+      <div class="ws-topbar">
+        <button type="button" class="icon-btn" id="wsBackBtn">←</button>
+        <div class="ws-title-group">
+          <div class="ws-pair tabular" id="wsSymbol">EURUSD</div>
+          <div class="ws-sub" id="wsPairName">Euro / US Dollar</div>
+        </div>
+        <button type="button" class="btn-gold-sm" id="wsAnalyzeBtn">Analyze</button>
+      </div>
+
+      <!-- Timeframe Strip & Sync (ONLY inside Pair Workspace) -->
+      <div class="tf-sync-bar">
+        <div class="tf-strip" id="tfStrip">
+          <button type="button" class="tf-btn" data-tf="1">1M</button>
+          <button type="button" class="tf-btn" data-tf="2">2M</button>
+          <button type="button" class="tf-btn" data-tf="3">3M</button>
+          <button type="button" class="tf-btn" data-tf="5">5M</button>
+          <button type="button" class="tf-btn" data-tf="10">10M</button>
+          <button type="button" class="tf-btn is-active" data-tf="15">15M</button>
+          <button type="button" class="tf-btn" data-tf="60">1H</button>
+        </div>
+        <div class="sync-row tabular">
+          <span id="wsRoundBadge">ROUND #--</span>
+          <span class="sync-timer" id="wsCountdown">--:--</span>
+        </div>
+      </div>
+
+      <!-- Interactive TradingView-Style Canvas -->
+      <div class="chart-card">
+        <div class="chart-hud">
+          <span class="ohlc-readout tabular" id="ohlcReadout">Drag to pan · Pinch/Wheel to zoom</span>
+          <button type="button" class="live-snap-btn is-hidden" id="liveSnapBtn">Live ▸</button>
+        </div>
+        <canvas id="candleCanvas" width="760" height="460"></canvas>
+        <div class="chart-foot-note">
+          <span id="chartBoundaryNote">Non-Repaint Overlay · Locked on Confirm</span>
+          <span id="chartCacheNote">Live Sync</span>
+        </div>
+      </div>
+
+      <!-- STRUCTURED BORDERED BOXES BELOW CHART -->
+      <div class="boxes-stack">
+        <!-- Box 1: Signal & Sync -->
+        <div class="info-box" id="boxSignal">
+          <div class="box-head">
+            <span>SIGNAL &amp; SYNC</span>
+            <span class="lock-badge" id="boxLockBadge">NON-REPAINT</span>
+          </div>
+          <div class="sig-main-row">
+            <span class="dir-pill is-hold" id="boxDirection">WAITING</span>
+            <div class="sig-conf">
+              <span class="sub-label">AI CONSENSUS</span>
+              <strong class="tabular" id="boxConfidence">--%</strong>
+            </div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="boxConfBar" style="width:0%"></div></div>
+        </div>
+
+        <!-- Box 2: Price Levels (ENTRY, SL, TP1-TP4) -->
+        <div class="info-box" id="boxLevels">
+          <div class="box-head">
+            <span>PRICE LEVELS (LOCKED)</span>
+            <span class="pill-muted tabular" id="boxRRNote">R:R 1:1 → 1:3</span>
+          </div>
+          <div class="levels-grid tabular">
+            <div class="lvl-cell is-entry"><span>ENTRY</span><strong id="lvlEntry">--</strong></div>
+            <div class="lvl-cell is-sl"><span>SL (STOP)</span><strong id="lvlSL">--</strong></div>
+            <div class="lvl-cell is-tp"><span>TP1 (1R)</span><strong id="lvlTP1">--</strong></div>
+            <div class="lvl-cell is-tp"><span>TP2 (1.5R)</span><strong id="lvlTP2">--</strong></div>
+            <div class="lvl-cell is-tp"><span>TP3 (2R)</span><strong id="lvlTP3">--</strong></div>
+            <div class="lvl-cell is-tp"><span>TP4 (3R)</span><strong id="lvlTP4">--</strong></div>
+          </div>
+        </div>
+
+        <!-- Box 3: Last 24h Per-Pair Stats -->
+        <div class="info-box" id="boxStats">
+          <div class="box-head">
+            <span>LAST 24H PAIR STATS</span>
+            <span class="pill-muted tabular" id="statsWinRatio">RATIO --</span>
+          </div>
+          <div class="stats-grid tabular">
+            <div class="stat-cell"><span>TOTAL</span><strong id="statTotal">0</strong></div>
+            <div class="stat-cell is-bull"><span>TP HIT</span><strong id="statWins">0</strong></div>
+            <div class="stat-cell is-bear"><span>SL HIT</span><strong id="statLosses">0</strong></div>
+          </div>
+          <div class="tp-dist-row tabular" id="tpDistRow">TP1: 0 · TP2: 0 · TP3: 0 · TP4: 0</div>
+        </div>
+
+        <!-- Box 4: Council & News Note -->
+        <div class="info-box" id="boxNote">
+          <div class="box-head">
+            <span>COUNCIL &amp; NEWS NOTE</span>
+            <button type="button" class="text-btn" data-nav="viewCouncil">Inspect AI →</button>
+          </div>
+          <p class="box-body-text" id="boxSynthesisNote">Tap Analyze to run the 10-AI council on this timeframe.</p>
+          <div class="news-alert-strip" id="boxNewsNote">No High-Impact event within the next 60 minutes.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NEWS (FOREX FACTORY STYLE) -->
+    <section id="viewNews" class="view">
+      <div class="section-head">
+        <h2>Economic Calendar</h2>
+        <span class="pill-muted">Forex Factory Style</span>
+      </div>
+      <div class="filter-pills" id="newsFilters">
+        <button type="button" class="filter-btn is-active" data-imp="ALL">All</button>
+        <button type="button" class="filter-btn" data-imp="HIGH">High</button>
+        <button type="button" class="filter-btn" data-imp="MEDIUM">Medium</button>
+      </div>
+      <div id="newsList" class="news-stack"></div>
+    </section>
+
+    <!-- 5. AI COUNCIL (10 MODELS) -->
+    <section id="viewCouncil" class="view">
+      <div class="section-head">
+        <h2>10-AI Council</h2>
+        <button type="button" class="btn-gold-sm" id="testCouncilBtn">Test All</button>
+      </div>
+      <div id="councilAgreementSummary" class="hero-card compact">
+        <div class="agree-row tabular">
+          <span class="bull">BULL: <b id="cBull">0</b></span>
+          <span class="muted">NEUTRAL: <b id="cNeutral">0</b></span>
+          <span class="bear">BEAR: <b id="cBear">0</b></span>
+        </div>
+      </div>
+      <div id="councilGrid" class="council-stack"></div>
+    </section>
+
+    <!-- 6. SYSTEM (KEYS VAULT & RENDER BRIDGE) -->
+    <section id="viewSystem" class="view">
+      <div class="section-head">
+        <h2>System &amp; Key Vault</h2>
+        <button type="button" class="btn-gold-sm" id="pingServerBtn">Test Ping</button>
+      </div>
+      <div class="info-box">
+        <div class="box-head"><span>ENGINE CONFIGURATION</span></div>
+        <div class="sys-row"><span>Backend Health</span><strong id="sysHealthText">Checking...</strong></div>
+        <div class="sys-row"><span>Signal Threshold</span><strong class="tabular accent">≥ 80% Consensus</strong></div>
+        <div class="sys-row"><span>TP Spacing Rule</span><strong class="tabular">1R / 1.5R / 2R / 3R</strong></div>
+      </div>
+
+      <div class="section-head"><h2>10 AI Keys &amp; Feed Slots (Env Masked)</h2></div>
+      <div id="keyVaultList" class="vault-stack"></div>
+
+      <div class="section-head"><h2>Run Log</h2></div>
+      <div id="runLogList" class="log-box tabular"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION (5 TABS) -->
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn is-active" data-nav="viewOverview">
+      <span class="nav-icon">⌂</span><span>Overview</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="viewMarkets">
+      <span class="nav-icon">▤</span><span>Markets</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="viewNews">
+      <span class="nav-icon">◷</span><span>News</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="viewCouncil">
+      <span class="nav-icon">◈</span><span>AI Council</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="viewSystem">
+      <span class="nav-icon">⚙</span><span>System</span>
+    </button>
+  </nav>
+</div>
+
+<!-- RAW JSON DRAWER -->
+<div class="drawer-backdrop is-hidden" id="jsonDrawerBackdrop">
+  <div class="drawer-sheet">
+    <div class="drawer-head">
+      <strong id="drawerTitle">Model Inspector</strong>
+      <button type="button" class="icon-btn" id="drawerCloseBtn">✕</button>
+    </div>
+    <pre class="json-pre tabular" id="drawerJson"></pre>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>
