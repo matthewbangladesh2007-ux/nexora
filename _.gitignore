@@ -1,0 +1,7 @@
+__pycache__/
+.env
+signals.json
+tf.json
+signals_pro.json
+zone.json
+binary.json
